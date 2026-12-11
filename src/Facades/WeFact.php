@@ -41,6 +41,7 @@ use KyanoDigital\WeFact\Resources\Transaction;
  * @method static Subscription             subscriptions()
  * @method static Task                     tasks()
  * @method static Transaction              transactions()
+ * @method static \KyanoDigital\WeFact\RateLimit|null rateLimit()
  * @method static array<string, mixed>     request(string $controller, string $action, array<string, mixed> $params = [])
  *
  * @see \KyanoDigital\WeFact\WeFact

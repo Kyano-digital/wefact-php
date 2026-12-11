@@ -63,6 +63,39 @@ $debtor = $wefact->debtors()->add([
 ]);
 ```
 
+### Attachments
+
+Attachments work for every resource that supports them. Pass the resource via `Type` and `ReferenceIdentifier`:
+`debtor`, `creditor`, `creditinvoice`, `invoice`, `pricequote`, `crm_task` or `crm_interaction`.
+
+```php
+$wefact->attachments()->add([
+    'ReferenceIdentifier' => 1,
+    'Type'                => 'crm_task',
+    'Filename'            => 'notes.pdf',
+    'Base64'              => base64_encode(file_get_contents('notes.pdf')),
+]);
+```
+
+---
+
+## Rate Limits
+
+WeFact allows 200 requests per minute and 3600 per hour per IP. The limits from the most recent response are available via `rateLimit()`:
+
+```php
+$wefact->debtors()->list();
+
+$limit = $wefact->rateLimit();
+
+$limit->remainingMinute; // 195
+$limit->remainingHour;   // 3542
+$limit->resetMinute;     // Unix timestamp
+$limit->resetHour;       // Unix timestamp
+```
+
+When the limit is exceeded, WeFact blocks the IP and a `WeFactException` is thrown containing the API errors.
+
 ---
 
 ## Error Handling

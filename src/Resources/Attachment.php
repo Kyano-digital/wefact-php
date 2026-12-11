@@ -6,6 +6,15 @@ namespace KyanoDigital\WeFact\Resources;
 
 use KyanoDigital\WeFact\Exceptions\WeFactException;
 
+/**
+ * Attachments for any resource, selected via the `Type` and `ReferenceIdentifier` params.
+ *
+ * Supported `Type` values: debtor, creditor, creditinvoice, invoice, pricequote, crm_task, crm_interaction.
+ *
+ * @see https://developer.wefact.com/debtor/attachment/add
+ * @see https://developer.wefact.com/task/attachment/add
+ * @see https://developer.wefact.com/interaction/attachment/add
+ */
 final class Attachment extends Resource
 {
     protected function controller(): string
